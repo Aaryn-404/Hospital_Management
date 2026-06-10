@@ -1,0 +1,22 @@
+2025-11-01 14:20:55.545 [main] INFO  com.hospital.backend.ServerMain - Iniciando servidor del sistema hospitalario...
+2025-11-01 14:20:55.927 [main] INFO  com.hospital.backend.network.Server - Servidor escuchando en puerto: 8080
+2025-11-01 15:05:47.918 [main] INFO  com.hospital.backend.ServerMain - Iniciando servidor del sistema hospitalario...
+2025-11-01 15:05:48.221 [main] INFO  com.hospital.backend.network.Server - Servidor escuchando en puerto: 8080
+2025-11-01 15:37:01.742 [main] INFO  com.hospital.backend.ServerMain - Iniciando servidor del sistema hospitalario...
+2025-11-01 15:37:03.641 [main] ERROR c.h.b.database.DatabaseConnection - Error inicializando base de datos: Access denied for user 'hospital_user'@'localhost' (using password: YES)
+2025-11-01 15:37:03.653 [main] ERROR com.hospital.backend.ServerMain - Error crítico iniciando el servidor: No se pudo inicializar la base de datos
+java.lang.RuntimeException: No se pudo inicializar la base de datos
+	at com.hospital.backend.database.DatabaseConnection.initializeDatabase(DatabaseConnection.java:43)
+	at com.hospital.backend.ServerMain.main(ServerMain.java:15)
+Caused by: java.sql.SQLException: Access denied for user 'hospital_user'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:825)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:446)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:239)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:188)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.hospital.backend.database.DatabaseConnection.getConnection(DatabaseConnection.java:26)
+	at com.hospital.backend.database.DatabaseConnection.initializeDatabase(DatabaseConnection.java:30)
+	... 1 common frames omitted
